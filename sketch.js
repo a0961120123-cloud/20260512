@@ -25,6 +25,13 @@ function gotPoses(results) {
 function draw() {
   background('#e7c6ff');
 
+  // 在全螢幕畫布上方置中顯示文字
+  fill(0); // 設定文字顏色為黑色
+  textSize(28);
+  textAlign(CENTER, TOP);
+  text("414730910陳益宏", width / 2, 20);
+  text("作品為影像辨識_耳環臉譜", width / 2, 60);
+
   let videoW = width * 0.5;
   let videoH = height * 0.5;
 
