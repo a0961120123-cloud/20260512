@@ -2,10 +2,13 @@ let capture;
 let bodyPose;
 let poses = [];
 let connections;
+let earringImg; // 儲存耳環圖片的變數
 
 function preload() {
   // 載入最新的 bodyPose 模型
   bodyPose = ml5.bodyPose();
+  // 載入指定目錄下的耳環圖片
+  earringImg = loadImage('pic/acc/acc1_ring.png');
 }
 
 function setup() {
@@ -58,16 +61,15 @@ function drawEarring(keypoint, videoW, videoH) {
     let ex = map(keypoint.x, 0, capture.width, -videoW / 2, videoW / 2);
     let ey = map(keypoint.y, 0, capture.height, -videoH / 2, videoH / 2);
 
-    fill(255, 230, 0); // 黃色
-    noStroke();
-
-    // 繪製三個垂直排列的圓圈 (耳垂位置往下)
-    let circleSize = 10;
-    let spacing = 12;
-    for (let i = 0; i < 3; i++) {
-      // y 座標隨 i 增加而往下移動
-      circle(ex, ey + (i * spacing), circleSize);
-    }
+    // 設定耳環顯示的寬度 (例如 40 像素)，高度則依圖片比例自動計算
+    let imgW = 40; 
+    let imgH = imgW * (earringImg.height / earringImg.width);
+    
+    push();
+    imageMode(CENTER);
+    // 將圖片繪製在耳垂位置，中心點往下平移一半的高度，使其頂部剛好掛在耳垂上
+    image(earringImg, ex, ey + imgH / 2, imgW, imgH);
+    pop();
   }
 }
 
